@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Курсы и репетиторы · Лингва</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="scripts/catalog.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3" aria-label="Основная навигация">
+      <a class="brand" href="index.html"><span aria-hidden="true">Л</span> Лингва</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="index.html#about">О школе</a>
+        <a href="index.html#courses">Курсы</a>
+        <a href="index.html#tutors">Репетиторы</a>
+        <a href="#contacts">Контакты</a>
+        <a href="account.html">Личный кабинет</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container pt-3">
+      <div id="notices" aria-live="polite"></div>
+      <details>
+        <summary>Доступ к учебному API</summary>
+        <form id="access" class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <label for="api-key">Ключ из СДО</label>
+          <input class="form-control w-auto" type="password" id="api-key" autocomplete="off" required>
+          <button class="btn btn-outline-primary" type="submit">Сохранить</button>
+        </form>
+      </details>
+    </div>
+    <section id="about" class="hero mt-3">
+      <div class="container py-5">
+        <h1>Языковая школа «Лингва»</h1>
+        <p class="lead">Изучайте иностранные языки для общения, путешествий и работы.</p>
+        <a class="btn btn-light" href="#courses">Выбрать курс</a>
+      </div>
+    </section>
+    <section class="container py-5">
+      <h2 class="mb-4">Зачем учить иностранный язык</h2>
+      <div class="row g-4">
+        <div class="col-md"><h3 class="h5">Общение</h3><p>Знакомьтесь с людьми и общайтесь в поездках.</p></div>
+        <div class="col-md"><h3 class="h5">Культура</h3><p>Читайте книги и смотрите фильмы в оригинале.</p></div>
+        <div class="col-md"><h3 class="h5">Карьера</h3><p>Работайте в международных командах и учитесь за рубежом.</p></div>
+      </div>
+    </section>
+    <section class="container pb-5" id="courses">
+      <h2>Языковые курсы</h2>
+      <form id="course-filters" class="row g-3 my-2" role="search">
+        <div class="col-sm-8">
+          <label class="form-label" for="course-name">Название</label>
+          <input class="form-control" id="course-name" type="search">
+        </div>
+        <div class="col-sm-4">
+          <label class="form-label" for="course-level">Уровень</label>
+          <select class="form-select" id="course-level">
+            <option value="">Все уровни</option>
+            <option value="Beginner">Начальный</option>
+            <option value="Intermediate">Средний</option>
+            <option value="Advanced">Продвинутый</option>
+          </select>
+        </div>
+      </form>
+      <p id="course-status" role="status"></p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th scope="col">Курс</th><th scope="col">Преподаватель</th><th scope="col">Уровень</th><th scope="col">Действия</th></tr></thead>
+          <tbody id="course-list"></tbody>
+        </table>
+      </div>
+      <nav aria-label="Страницы курсов"><ul id="course-pages" class="pagination flex-wrap"></ul></nav>
+    </section>
+    <section class="container pb-4" id="tutors">
+      <h2>Репетиторы</h2>
+      <form id="tutor-filters" class="row g-3 my-2" role="search">
+        <div class="col-md">
+          <label class="form-label" for="tutor-language">Язык обучения</label>
+          <select class="form-select" id="tutor-language"><option value="">Все языки</option></select>
+        </div>
+        <div class="col-md">
+          <label class="form-label" for="tutor-level">Уровень</label>
+          <select class="form-select" id="tutor-level">
+            <option value="">Все уровни</option>
+            <option value="Beginner">Начальный</option>
+            <option value="Intermediate">Средний</option>
+            <option value="Advanced">Продвинутый</option>
+          </select>
+        </div>
+        <div class="col-md">
+          <label class="form-label" for="tutor-experience">Минимальный опыт, лет</label>
+          <input class="form-control" id="tutor-experience" type="number" min="0" step="1">
+        </div>
+      </form>
+      <p id="tutor-status" role="status"></p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th scope="col">Фото</th><th scope="col">Имя</th><th scope="col">Уровень</th><th scope="col">Языки общения</th><th scope="col">Опыт</th><th scope="col">Руб./час</th><th scope="col">Выбор</th></tr></thead>
+          <tbody id="tutor-list"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-primary" id="tutor-order" type="button" disabled>Оформить заявку</button>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer mt-5">
+    <div class="container py-4 d-flex flex-wrap justify-content-between gap-3">
+      <div><strong>Языковая школа «Лингва»</strong><br><a href="mailto:hello@lingua.example">hello@lingua.example</a></div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="https://www.britishcouncil.org/">British Council</a>
+        <a href="https://www.goethe.de/">Goethe-Institut</a>
+        <a href="https://vk.com/mospolytech">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

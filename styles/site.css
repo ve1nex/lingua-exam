@@ -1,0 +1,48 @@
+body {
+  background: #f9fafc;
+  color: #17233b;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.site-header, .site-footer {
+  background: #102245;
+  color: #fff;
+}
+
+.site-header a, .site-footer a { color: #fff; }
+
+.brand {
+  align-items: center;
+  display: inline-flex;
+  font-size: 1.25rem;
+  font-weight: 700;
+  gap: .625rem;
+  text-decoration: none;
+}
+
+.brand span {
+  background: #ffd58a;
+  border-radius: .5rem;
+  color: #102245;
+  padding: .2rem .65rem;
+}
+
+.hero {
+  background: #234780;
+  color: #fff;
+}
+
+.hero h1 { font-size: clamp(2rem, 5vw, 4rem); }
+
+.avatar {
+  background: #e6eef9;
+  border-radius: 50%;
+  display: inline-grid;
+  height: 2.5rem;
+  place-items: center;
+  width: 2.5rem;
+}
+
+.table { --bs-table-bg: transparent; }
+
+main { min-height: 60vh; }

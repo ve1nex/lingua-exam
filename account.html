@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет · Лингва</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="scripts/account.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3" aria-label="Основная навигация">
+      <a class="brand" href="index.html"><span aria-hidden="true">Л</span> Лингва</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="index.html#about">О школе</a>
+        <a href="index.html#courses">Курсы</a>
+        <a href="index.html#tutors">Репетиторы</a>
+        <a href="#contacts">Контакты</a>
+        <a href="account.html">Личный кабинет</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container pt-3">
+      <div id="notices" aria-live="polite"></div>
+      <details>
+        <summary>Доступ к учебному API</summary>
+        <form id="access" class="d-flex flex-wrap align-items-center gap-2 mt-2">
+          <label for="api-key">Ключ из СДО</label>
+          <input class="form-control w-auto" type="password" id="api-key" autocomplete="off" required>
+          <button class="btn btn-outline-primary" type="submit">Сохранить</button>
+        </form>
+      </details>
+    </div>
+    <section class="container py-4">
+      <h1>Личный кабинет</h1>
+      <h2 class="h4 mt-4">Мои заявки</h2>
+      <p id="order-status" role="status"></p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th scope="col">№</th><th scope="col">Курс или репетитор</th><th scope="col">Дата занятия</th><th scope="col">Стоимость</th><th scope="col">Действия</th></tr></thead>
+          <tbody id="order-list"></tbody>
+        </table>
+      </div>
+      <nav aria-label="Страницы заявок"><ul id="order-pages" class="pagination flex-wrap"></ul></nav>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer mt-5">
+    <div class="container py-4 d-flex flex-wrap justify-content-between gap-3">
+      <div><strong>Языковая школа «Лингва»</strong><br><a href="mailto:hello@lingua.example">hello@lingua.example</a></div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="https://www.britishcouncil.org/">British Council</a>
+        <a href="https://www.goethe.de/">Goethe-Institut</a>
+        <a href="https://vk.com/mospolytech">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

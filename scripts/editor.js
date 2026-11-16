@@ -85,7 +85,7 @@ export function openEditor({ course, tutor, order, saved }) {
   form.append(region);
   if (course) field(form, 'Курс', 'input', 'course', { value: course.name, readOnly: true });
   field(form, course ? 'Преподаватель' : 'Репетитор', 'input', 'teacher', {
-    value: course?.teacher || tutor.name, readOnly: true
+    value: course ? course.teacher : tutor.name, readOnly: true
   });
   const existingDate = order?.date_start || '';
   const existingTime = order?.time_start?.slice(0, 5) || '';

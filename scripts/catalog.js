@@ -28,7 +28,17 @@ function renderCourses() {
       }),
       button('Подать заявку', () => openEditor({ course }), 'btn btn-sm btn-primary')
     );
-    return row([course.name, course.teacher, levelName(course.level), actions]);
+    const line = row([course.name, course.teacher, levelName(course.level), actions]);
+    const tutorLink = button('Репетиторы', () => {
+      const language = [...element('tutor-language').options].find((option) => option.value &&
+        course.name.toLocaleLowerCase('ru').includes(option.value.toLocaleLowerCase('ru'))
+      );
+      element('tutor-language').value = language?.value || '';
+      if (tutors.length) renderTutors();
+      element('tutor-language').focus();
+    });
+    actions.append(tutorLink);
+    return line;
   }));
 }
 

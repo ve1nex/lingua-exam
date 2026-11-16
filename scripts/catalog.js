@@ -45,7 +45,7 @@ function renderTutors() {
   element('tutor-status').textContent = filtered.length ? '' : 'Репетиторы не найдены.';
   element('tutor-list').replaceChildren(...filtered.map((tutor) => {
     const selected = tutor === selectedTutor;
-    const select = button(selected ? 'Выбран' : 'Выбрать', (event) => {
+    const select = button(selected ? 'Выбран' : 'Выбрать', () => {
       selectedTutor = tutor;
       renderTutors();
       element('tutor-list').querySelector('[aria-pressed="true"]').focus();

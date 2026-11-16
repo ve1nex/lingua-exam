@@ -1,4 +1,4 @@
-const apiBase = 'https://web-basics-api-gagashaggy.amvera.io/exam/api';
+const apiBase = 'https://web-basics-api-gagashaggy.msk1.amvera.tech/exam/api';
 const storageKey = 'lingua-api-key';
 
 export const element = (id) => document.getElementById(id);

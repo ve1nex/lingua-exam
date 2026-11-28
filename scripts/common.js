@@ -85,7 +85,10 @@ export function pagination(id, list, page, change) {
     const item = node('li', undefined, 'page-item');
     const control = button(text, () => change(target), 'page-link');
     control.disabled = disabled;
-    if (text === String(page)) control.setAttribute('aria-current', 'page');
+    if (text === String(page)) {
+      item.classList.add('active');
+      control.setAttribute('aria-current', 'page');
+    }
     item.append(control);
     root.append(item);
   }

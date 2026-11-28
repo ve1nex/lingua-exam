@@ -50,12 +50,24 @@ export async function api(path, method = 'GET', data) {
     options.body = JSON.stringify(data);
   }
   let response;
+  let result;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  options.signal = controller.signal;
   try {
     response = await fetch(url, options);
+    result = await response.json().catch((error) => {
+      if (controller.signal.aborted) throw error;
+      return null;
+    });
   } catch {
+    if (controller.signal.aborted) {
+      throw new Error('Учебный API не ответил за 15 секунд. Попробуйте ещё раз.');
+    }
     throw new Error('Не удалось подключиться к учебному API. Попробуйте ещё раз.');
+  } finally {
+    clearTimeout(timeout);
   }
-  const result = await response.json().catch(() => null);
   if (!response.ok || result?.error) {
     throw new Error(result?.error || 'Ошибка учебного API (' + response.status + ').');
   }

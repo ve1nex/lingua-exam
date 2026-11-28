@@ -4,7 +4,8 @@ export default [{
     ecmaVersion: 2022,
     sourceType: 'module',
     globals: Object.fromEntries([
-      'document', 'window', 'location', 'sessionStorage', 'fetch', 'URL', 'setTimeout'
+      'document', 'window', 'location', 'sessionStorage', 'fetch', 'URL', 'setTimeout',
+      'clearTimeout', 'AbortController'
     ].map((name) => [name, 'readonly']))
   },
   rules: {
